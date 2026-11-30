@@ -1,12 +1,9 @@
 <img width="100%" alt="Bannière Julien Morille" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:2F81F7,100:8957E5&height=200&section=header&text=Julien%20Morille&fontSize=48&fontColor=ffffff&fontAlignY=36&desc=Full%20Stack%20Developer%20%E2%80%A2%20Lv.%201&descSize=18&descAlignY=56&animation=fadeIn" />
 
 <p align="center">
-  <img alt="Player 1 has entered the game. Ancien commercial, dev multiclassé. git commit -m +50 XP. Prochaine quête : alternance ou poste junior. Du code du code du code !" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=2F81F7&center=true&vCenter=true&width=650&lines=Player%201%20has%20entered%20the%20game;Ancien%20commercial%2C%20dev%20multiclass%C3%A9;git%20commit%20-m%20%22%2B50%20XP%22;Prochaine%20qu%C3%AAte%20%3A%20alternance%20ou%20poste%20junior;Du%20code%20du%20code%20du%20code%20!" />
+  <img alt="Player 1 has entered the game. Prochaine quête : alternance de 12 mois (4j / 1j). Each project is a quest, each commit is XP, each skill a level-up. 🎮 git commit -m +50 XP. Du code du code du code !" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=2F81F7&center=true&vCenter=true&width=650&lines=Player%201%20has%20entered%20the%20game;Ancien%20commercial%2C%20dev%20multiclass%C3%A9;git%20commit%20-m%20%22%2B50%20XP%22;Prochaine%20qu%C3%AAte%20%3A%20alternance%20ou%20poste%20junior;Du%20code%20du%20code%20du%20code%20!" />
 </p>
 
-# Julien
-
-Junior Full Stack Developer. Each project is a quest, each commit is XP, each skill a level-up. 🎮
 
 ## Inventaire
 <div>
