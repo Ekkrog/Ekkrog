@@ -97,4 +97,4 @@ Easter egg trouvé : tu as l'âme d'un QA. Recrute-moi, on fera une bonne équip
   <b>GAME OVER ?</b> Non : <a href="https://www.linkedin.com/in/julien-morille-41b076142">CONTINUE ▶ Insert coin</a>
 </p>
 
-<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:8957E5,50:2F81F7,100:0D1117&height=120&section=footer&text=Thanks%20for%20playing!&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=24&fontColor=ffffff&fontAlignY=70" />
+<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=venom&color=0:8957E5,40:1F3A8A,100:0D1117&height=170&section=footer&text=THANKS%20FOR%20PLAYING!&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=34&fontColor=ffffff&stroke=2F81F7&strokeWidth=1&fontAlignY=62&desc=CONTINUE%20%3F%20%E2%96%B6%20YES%20%20%20NO&descSize=16&descAlignY=82" />
