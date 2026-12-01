@@ -55,9 +55,9 @@ Traducteur de texte vers le code Morse, avec manipulation du DOM et tests automa
 **Butin :** `JavaScript` `Jest`
 
 ## 📊 Stats du personnage
-<p>
-<img height="165" alt="Statistiques GitHub" src="https://github-readme-stats.vercel.app/api?username=Ekkrog&show_icons=true&theme=github_dark" />
-<img height="165" alt="Langages les plus utilisés" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ekkrog&layout=compact&theme=github_dark" />
+<p align="center">
+<img height="180" alt="Statistiques GitHub" src="https://github-readme-stats.vercel.app/api?username=Ekkrog&show_icons=true&theme=github_dark&hide_border=true&border_radius=10" />
+<img height="180" alt="Langages les plus utilisés" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ekkrog&layout=compact&theme=github_dark&hide_border=true&border_radius=10&card_width=320&langs_count=6" />
 </p>
 
 ## 🐍 snake_case
