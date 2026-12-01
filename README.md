@@ -22,7 +22,7 @@
 > Save loaded. Press START to continue_
 ```
 
-<img alt="Niveau 1 : 70 % vers le niveau 2" src="assets/xp-bar.svg" />
+<img alt="Niveau 1 : 70 % vers le niveau 2" src="xp-bar.svg" />
 
 ## 🎒 Inventaire
 
