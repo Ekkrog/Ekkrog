@@ -4,10 +4,6 @@
   <img alt="Player 1 has entered the game. Quête principale : alternance 12 mois (4j / 1j). Each project is a quest, each commit is XP, each skill a level-up. git commit -m +50 XP" src="https://readme-typing-svg.demolab.com?font=VT323&size=30&pause=1000&color=2F81F7&center=true&vCenter=true&width=700&lines=Player%201%20has%20entered%20the%20game;Qu%C3%AAte%20principale%20%3A%20alternance%2012%20mois%20(4j%20%2F%201j);Each%20project%20is%20a%20quest;Each%20commit%20is%20XP;Each%20skill%20a%20level-up%20%F0%9F%8E%AE;git%20commit%20-m%20%22%2B50%20XP%22" />
 </p>
 
-<p align="center">
-  <img alt="Joueurs passés par ici" src="https://komarev.com/ghpvc/?username=Ekkrog&style=flat&color=2F81F7&label=JOUEURS%20PASS%C3%89S%20PAR%20ICI" />
-</p>
-
 ## 🧙 Fiche personnage
 
 ```text
@@ -17,6 +13,8 @@
   CLASSE      Full Stack Developer
   ALIGNEMENT  Chaotique caféiné
   QUÊTE       Alternance 12 mois (rythme 4j entreprise / 1j formation)
+  DÉPART      Entre janvier et mai 2027
+  ZONE        Nantes et alentours
   BUFF ACTIF  ☕ Café x3 : +20 % concentration, -50 % sommeil
 
 > Save loaded. Press START to continue_
@@ -28,7 +26,7 @@
 
 | Slot | Équipement |
 |:--|:--|
-| 🗡️ **Arme principale** (front) | <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white" /> <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white" /> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" /> <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" /> |
+| 🗡️ **Arme principale** (front) | <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white" /> <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white" /> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" /> <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" /> <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white" /> |
 | 🛡️ **Armure** (back) | <img alt="Node.js" src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white" /> <img alt="Express" src="https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white" /> <img alt="Java" src="https://img.shields.io/badge/Java-007396?style=flat&logo=openjdk&logoColor=white" /> |
 | 💾 **Coffre** (bases de données) | <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" /> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white" /> |
 | 🧪 **Potions** (tests) | <img alt="Jest" src="https://img.shields.io/badge/Jest-C21325?style=flat&logo=jest&logoColor=white" /> <img alt="Vitest" src="https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white" /> |
@@ -62,10 +60,7 @@ Traducteur de texte vers le code Morse, avec manipulation du DOM et tests automa
 <img height="165" alt="Langages les plus utilisés" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ekkrog&layout=compact&theme=github_dark" />
 </p>
 
-## 🏆 Succès débloqués
-<p><img alt="Trophées GitHub" src="https://trophy.ryglcloud.net/?username=Ekkrog&theme=darkhub&no-frame=true&no-bg=true&margin-w=4&row=1&column=6" /></p>
-
-## 🐍 Le serpent mange mes commits
+## 🐍 snake_case
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake.svg" />
@@ -77,8 +72,6 @@ Traducteur de texte vers le code Morse, avec manipulation du DOM et tests automa
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/julien-morille-41b076142)
 
 ## 🎲 Fun
-Fun fact : trop de café, pas assez de sommeil.
-
 > No rest for the devs
 
 <details>
