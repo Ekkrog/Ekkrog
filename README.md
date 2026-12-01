@@ -15,14 +15,14 @@
 
   JOUEUR      Julien Morille
   CLASSE      Full Stack Developer
-  ORIGINE     Ancien commercial → build multiclassé (dev + relation client)
-  NIVEAU      1   [▓▓▓▓▓▓▓░░░]  70 % vers le Lv. 2
   ALIGNEMENT  Chaotique caféiné
   QUÊTE       Alternance 12 mois (rythme 4j entreprise / 1j formation)
   BUFF ACTIF  ☕ Café x3 : +20 % concentration, -50 % sommeil
 
 > Save loaded. Press START to continue_
 ```
+
+<img alt="Niveau 1 : 70 % vers le niveau 2" src="assets/xp-bar.svg" />
 
 ## 🎒 Inventaire
 
