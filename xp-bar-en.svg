@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="112" viewBox="0 0 1000 112" role="img" aria-label="Level 7: 1125 of 1200 XP to level 8">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="112" viewBox="0 0 1000 112" role="img" aria-label="Level 7: 1185 of 1200 XP to level 8">
   <defs>
     <linearGradient id="fill" x1="0" x2="1"><stop offset="0" stop-color="#2F81F7"/><stop offset="1" stop-color="#8957E5"/></linearGradient>
     <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F81F7"/><stop offset="1" stop-color="#8957E5"/></linearGradient>
     <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="bar"><rect x="112" y="52" width="469" height="14" rx="7"><animate attributeName="width" from="0" to="469" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/></rect></clipPath>
+    <clipPath id="bar"><rect x="112" y="52" width="494" height="14" rx="7"><animate attributeName="width" from="0" to="494" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/></rect></clipPath>
   </defs>
   <rect x="0.5" y="0.5" width="999" height="111" rx="14" fill="#0D1117" stroke="#30363D"/>
   <rect x="24" y="24" width="64" height="64" rx="16" fill="url(#badge)"/>
   <text x="56" y="47" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="12" font-weight="700" fill="#FFFFFF" fill-opacity="0.8">LV</text>
   <text x="56" y="76" text-anchor="middle" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">7</text>
   <text x="112" y="40" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#E6EDF3">Level 7</text>
-  <text x="612" y="40" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E"><tspan fill="#E6EDF3" font-weight="700">1 125</tspan> / 1 200 XP</text>
+  <text x="612" y="40" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E"><tspan fill="#E6EDF3" font-weight="700">1 185</tspan> / 1 200 XP</text>
   <rect x="112" y="52" width="500" height="14" rx="7" fill="#161B22" stroke="#30363D"/>
   <g clip-path="url(#bar)">
     <rect x="112" y="52" width="500" height="14" fill="url(#fill)"/>
     <rect x="-8" y="52" width="120" height="14" fill="url(#shine)">
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="589 0" dur="2.4s" begin="1.4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="614 0" dur="2.4s" begin="1.4s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <text x="112" y="90" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="12" fill="#8B949E">75 XP left to level 8</text>
+  <text x="112" y="90" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="12" fill="#8B949E">15 XP left to level 8</text>
   <line x1="636" y1="28" x2="636" y2="84" stroke="#30363D"/>
-  <text x="692" y="54" text-anchor="middle" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#E6EDF3">213</text>
+  <text x="692" y="54" text-anchor="middle" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#E6EDF3">219</text>
   <text x="692" y="74" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="12" fill="#8B949E">commits</text>
   <text x="755" y="54" text-anchor="middle" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#E6EDF3">39</text>
   <text x="755" y="74" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="12" fill="#8B949E">PR</text>
