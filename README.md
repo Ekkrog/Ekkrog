@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117%2C60:1F3A8A%2C100:8957E5&height=230&section=header&text=JULIEN%20MORILLE&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=52&fontColor=ffffff&stroke=2F81F7&strokeWidth=2&fontAlignY=42&desc=%E2%96%B6%20PLAYER%201%20%E2%80%A2%20FULL%20STACK%20DEV%20%E2%80%A2%20LV.%201&descSize=20&descAlignY=66&animation=blinkText" />
-  <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:EAF2FF%2C60:DCE7FF%2C100:EADFFF&height=230&section=header&text=JULIEN%20MORILLE&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=52&fontColor=0D1117&stroke=2F81F7&strokeWidth=2&fontAlignY=42&desc=%E2%96%B6%20PLAYER%201%20%E2%80%A2%20FULL%20STACK%20DEV%20%E2%80%A2%20LV.%201&descSize=20&descAlignY=66&animation=blinkText" />
-  <img width="100%" alt="Bannière Julien Morille" src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,60:1F3A8A,100:8957E5&height=230&section=header&text=JULIEN%20MORILLE&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=52&fontColor=ffffff&stroke=2F81F7&strokeWidth=2&fontAlignY=42&desc=%E2%96%B6%20PLAYER%201%20%E2%80%A2%20FULL%20STACK%20DEV%20%E2%80%A2%20LV.%201&descSize=20&descAlignY=66&animation=blinkText" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117%2C60:1F3A8A%2C100:8957E5&height=230&section=header&text=JULIEN%20MORILLE&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=52&fontColor=ffffff&stroke=2F81F7&strokeWidth=2&fontAlignY=42&desc=%E2%96%B6%20PLAYER%201%20%E2%80%A2%20FULL%20STACK%20DEV%20%E2%80%A2%20LV.%201&descSize=20&descAlignY=66&animation=blink" />
+  <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:EAF2FF%2C60:DCE7FF%2C100:EADFFF&height=230&section=header&text=JULIEN%20MORILLE&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=52&fontColor=0D1117&stroke=2F81F7&strokeWidth=2&fontAlignY=42&desc=%E2%96%B6%20PLAYER%201%20%E2%80%A2%20FULL%20STACK%20DEV%20%E2%80%A2%20LV.%201&descSize=20&descAlignY=66&animation=blink" />
+  <img width="100%" alt="Bannière Julien Morille" src="https://capsule-render.vercel.app/api?type=rect&color=0:0D1117,60:1F3A8A,100:8957E5&height=230&section=header&text=JULIEN%20MORILLE&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=52&fontColor=ffffff&stroke=2F81F7&strokeWidth=2&fontAlignY=42&desc=%E2%96%B6%20PLAYER%201%20%E2%80%A2%20FULL%20STACK%20DEV%20%E2%80%A2%20LV.%201&descSize=20&descAlignY=66&animation=blink" />
 </picture>
 
 <p align="center">
@@ -60,8 +60,9 @@ Traducteur de texte vers le code Morse, avec manipulation du DOM et tests automa
 
 ## 📊 Stats du personnage
 <p align="center">
-<img height="165" alt="Statistiques GitHub" src="https://github-readme-stats.vercel.app/api?username=Ekkrog&show_icons=true&theme=github_dark" />
-<img height="165" alt="Langages les plus utilisés" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ekkrog&layout=compact&theme=github_dark" />
+  <img height="170" alt="Série de contributions" src="https://streak-stats.demolab.com?user=Ekkrog&theme=dark&hide_border=true&border_radius=6&background=0D1117&ring=2F81F7&fire=8957E5&currStreakNum=2F81F7" />
+  &nbsp;
+  <img height="170" alt="Langages les plus utilisés" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ekkrog&layout=compact&theme=github_dark&hide_border=true&border_radius=6" />
 </p>
 
 ## 🐍 snake_case
