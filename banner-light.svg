@@ -15,5 +15,5 @@
   <text x="500" y="112" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="56" font-weight="700" fill="#0D1117" stroke="#2F81F7" stroke-width="2" paint-order="stroke">JULIEN MORILLE
     <animate attributeName="opacity" values="1;1;0.15;1" keyTimes="0;0.7;0.85;1" dur="2s" repeatCount="indefinite"/>
   </text>
-  <text x="500" y="160" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="20" fill="#1F2937" letter-spacing="1">▶ PLAYER 1 • FULL STACK DEV • LV. 1</text>
+  <text x="500" y="160" text-anchor="middle" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="20" fill="#1F2937" letter-spacing="1">▶ PLAYER 1 • FULL STACK DEV</text>
 </svg>
