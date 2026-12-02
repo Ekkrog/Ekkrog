@@ -64,12 +64,19 @@ jobs:
               xp = sum(s[k] * POINTS[k] for k in POINTS)
               level, cur, need = level_of(xp)
               pct = cur / need
-              W, bx, bw = 1000, 112, 856
+              W, bx, bw = 1000, 112, 500
               fw = max(14, round(bw * pct))
               font = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
               mono = "Consolas, Menlo, 'Courier New', monospace"
-              stats = (f"{fmt(s['commits'])} commits  ·  {fmt(s['prs'])} PR  ·  "
-                       f"{fmt(s['merged'])} merges  ·  {fmt(s['reviews'])} reviews  ·  {fmt(s['repos'])} dépôts")
+              items = [("commits", s["commits"]), ("PR", s["prs"]), ("merges", s["merged"]),
+                       ("reviews", s["reviews"]), ("dépôts", s["repos"])]
+              sx0, sx1 = bx + bw + 48, W - 24
+              col = (sx1 - sx0) / len(items)
+              stat_svg = "\n".join(
+                  f'  <text x="{sx0 + col * i + col / 2:.0f}" y="54" text-anchor="middle" font-family="{font}" font-size="22" font-weight="700" fill="#E6EDF3">{fmt(v)}</text>\n'
+                  f'  <text x="{sx0 + col * i + col / 2:.0f}" y="74" text-anchor="middle" font-family="{mono}" font-size="12" fill="#8B949E">{label}</text>'
+                  for i, (label, v) in enumerate(items))
+              remaining = need - cur
               return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="112" viewBox="0 0 {W} 112" role="img" aria-label="Niveau {level} : {cur} XP sur {need} vers le niveau {level + 1}">
             <defs>
               <linearGradient id="fill" x1="0" x2="1"><stop offset="0" stop-color="#2F81F7"/><stop offset="1" stop-color="#8957E5"/></linearGradient>
@@ -90,7 +97,9 @@ jobs:
                 <animateTransform attributeName="transform" type="translate" from="0 0" to="{fw + 120} 0" dur="2.4s" begin="1.4s" repeatCount="indefinite"/>
               </rect>
             </g>
-            <text x="{bx}" y="90" font-family="{mono}" font-size="12" fill="#8B949E">{stats}</text>
+            <text x="{bx}" y="90" font-family="{mono}" font-size="12" fill="#8B949E">encore {fmt(remaining)} XP avant le niveau {level + 1}</text>
+            <line x1="{bx + bw + 24}" y1="28" x2="{bx + bw + 24}" y2="84" stroke="#30363D"/>
+          {stat_svg}
           </svg>
           '''
 
