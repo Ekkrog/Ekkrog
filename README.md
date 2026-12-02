@@ -41,10 +41,8 @@
 ### ⏳ [Vi'assist](https://github.com/galimvar/viassist) · *Raid en équipe*
 Application web pour les aidants d'un proche en perte d'autonomie : organisation du quotidien et partage d'informations avec les intervenants à domicile. Projet de groupe réalisé en formation, avec une API Express, une base PostgreSQL et une interface React stylée avec Tailwind CSS et daisyUI.
 
-- [x] [Étape terminée]
-- [x] [Étape terminée]
-- [ ] [Étape en cours]
-- [ ] [Prochaine étape]
+- [x] Conception
+- [x] V1
 
 **Butin espéré :** `React` `Node.js` `Express` `PostgreSQL` `Tailwind CSS`
 
@@ -136,10 +134,8 @@ Easter egg trouvé : tu as l'âme d'un QA. Recrute-moi, on fera une bonne équip
 ### ⏳ [Vi'assist](https://github.com/galimvar/viassist) · *Team raid*
 Web app for family caregivers of a loved one losing autonomy: organizing daily life and sharing information with home care workers. Group project built during my training, with an Express API, a PostgreSQL database and a React UI styled with Tailwind CSS and daisyUI.
 
-- [x] [Completed step]
-- [x] [Completed step]
-- [ ] [Step in progress]
-- [ ] [Next step]
+- [x] Design
+- [x] V1
 
 **Expected loot:** `React` `Node.js` `Express` `PostgreSQL` `Tailwind CSS`
 
