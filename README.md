@@ -1,6 +1,7 @@
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/HEAD/banner-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/HEAD/banner-light.svg" />
-  <img width="100%" alt="Bannière Julien Morille" src="banner-light.svg" />
+  <img width="100%" alt="Bannière Julien Morille" src="banner-dark.svg" />
 </picture>
 
 
@@ -16,21 +17,13 @@
 
 ## 🧙 Fiche personnage
 
-```text
-> load_save --player Julien
-
-  JOUEUR      Julien Morille
-  CLASSE      Full Stack Developer
-  ALIGNEMENT  Chaotique caféiné
-  QUÊTE       Alternance 12 mois (rythme 4j entreprise / 1j formation)
-  DÉPART      Entre janvier et mai 2027
-  ZONE        Nantes et alentours
-  BUFF ACTIF  ☕ Café x3 : +20 % concentration, -50 % sommeil
-
-> Save loaded. Press START to continue_
-```
+<img width="100%" alt="Carte neofetch : Julien Morille, Full Stack Developer" src="neofetch.svg" />
 
 <img width="100%" alt="Barre d'XP calculée à partir de mon activité GitHub" src="xp-bar.svg" />
+
+## 🏆 Succès débloqués
+
+<img width="100%" alt="Succès débloqués selon mon activité GitHub" src="achievements.svg" />
 
 ## 🎒 Inventaire
 
@@ -41,6 +34,18 @@
 | 💾 **Coffre** (bases de données) | <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" /> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white" /> |
 | 🧪 **Potions** (tests) | <img alt="Jest" src="https://img.shields.io/badge/Jest-C21325?style=flat&logo=jest&logoColor=white" /> <img alt="Vitest" src="https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white" /> |
 | 🔧 **Outils** | <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" /> <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" /> <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" /> |
+
+## 🎯 Quête en cours
+
+### ⏳ [NOM DU PROJET](LIEN_DU_DÉPÔT)
+[Une phrase : ce que fait le projet et pour qui.]
+
+- [x] [Étape terminée]
+- [x] [Étape terminée]
+- [ ] [Étape en cours]
+- [ ] [Prochaine étape]
+
+**Butin espéré :** `[Techno 1]` `[Techno 2]`
 
 ## 📜 Quêtes accomplies
 
