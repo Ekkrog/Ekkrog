@@ -17,21 +17,13 @@
 
 ## 🧙 Character sheet
 
-```text
-> load_save --player Julien
+<img width="100%" alt="neofetch card: Julien Morille, Full Stack Developer" src="neofetch-en.svg" />
 
-  PLAYER      Julien Morille
-  CLASS       Full Stack Developer
-  ALIGNMENT   Chaotic caffeinated
-  QUEST       12-month work-study (4 days at work / 1 day at school)
-  START       Between January and May 2027
-  ZONE        Nantes, France and surroundings
-  ACTIVE BUFF ☕ Coffee x3: +20% focus, -50% sleep
+<img width="100%" alt="XP bar computed from my GitHub activity" src="xp-bar-en.svg" />
 
-> Save loaded. Press START to continue_
-```
+## 🏆 Achievements
 
-<img width="100%" alt="XP bar computed from my GitHub activity" src="xp-bar.svg" />
+<img width="100%" alt="Achievements unlocked from my GitHub activity" src="achievements-en.svg" />
 
 ## 🎒 Inventory
 
@@ -42,6 +34,18 @@
 | 💾 **Chest** (databases) | <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" /> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white" /> |
 | 🧪 **Potions** (testing) | <img alt="Jest" src="https://img.shields.io/badge/Jest-C21325?style=flat&logo=jest&logoColor=white" /> <img alt="Vitest" src="https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white" /> |
 | 🔧 **Tools** | <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" /> <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" /> <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" /> |
+
+## 🎯 Current quest
+
+### ⏳ [PROJECT NAME](REPO_LINK)
+[One sentence: what the project does and who it is for.]
+
+- [x] [Completed step]
+- [x] [Completed step]
+- [ ] [Step in progress]
+- [ ] [Next step]
+
+**Expected loot:** `[Tech 1]` `[Tech 2]`
 
 ## 📜 Completed quests
 
