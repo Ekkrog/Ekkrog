@@ -73,11 +73,13 @@ Text-to-Morse code translator, with DOM manipulation and automated tests.
 </p>
 
 ## 🐍 snake_case
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake.svg" />
-  <img alt="Snake eating the contribution graph" src="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake-dark.svg" />
+  <img width="100%" alt="Snake eating the contribution graph" src="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake-dark.svg" />
 </picture>
+</p>
 
 ## 🕹️ Multiplayer
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/Ekkrog)
