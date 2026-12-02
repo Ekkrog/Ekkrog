@@ -64,7 +64,7 @@ jobs:
               xp = sum(s[k] * POINTS[k] for k in POINTS)
               level, cur, need = level_of(xp)
               pct = cur / need
-              W, bx, bw = 640, 112, 496
+              W, bx, bw = 1000, 112, 856
               fw = max(14, round(bw * pct))
               font = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
               mono = "Consolas, Menlo, 'Courier New', monospace"
