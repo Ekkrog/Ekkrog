@@ -1,7 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/HEAD/banner-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/HEAD/banner-light.svg" />
-  <img width="100%" alt="Julien Morille banner" src="banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="banner-light.svg" />
+  <img width="100%" alt="Julien Morille banner" src="banner-light.svg" />
 </picture>
 
 
