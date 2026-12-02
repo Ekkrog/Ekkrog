@@ -24,6 +24,27 @@ jobs:
             dist/github-snake.svg?color_snake=%238957E5&color_dots=%23ebedf0,%23c6dbff,%238dbdff,%234b91f1,%232F81F7
             dist/github-snake-dark.svg?palette=github-dark&color_snake=%23A371F7&color_dots=%23161b22,%230d2a5c,%231f4fa3,%232F81F7,%236CB0FF
 
+      - name: Modernize style (rounded cells, glowing snake)
+        run: |
+          sudo python3 - <<'PY'
+          import glob, re
+          for f in glob.glob("dist/*.svg"):
+              glow = "#A371F7" if "dark" in f else "#8957E5"
+              css = (
+                  # cases arrondies, facon "pilules" modernes
+                  ".c{rx:4px;ry:4px}"
+                  # serpent aux segments ronds avec un halo lumineux
+                  f".s{{rx:50%;ry:50%;filter:drop-shadow(0 0 3px {glow}) drop-shadow(0 0 6px {glow})}}"
+              )
+              svg = open(f, encoding="utf-8").read()
+              if "</style>" in svg:
+                  svg = svg.replace("</style>", css + "</style>", 1)
+              else:
+                  svg = re.sub(r"(<svg[^>]*>)", r"\1<style>" + css + "</style>", svg, count=1)
+              open(f, "w", encoding="utf-8").write(svg)
+              print("styled", f)
+          PY
+
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
