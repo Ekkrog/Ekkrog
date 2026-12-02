@@ -73,11 +73,13 @@ Traducteur de texte vers le code Morse, avec manipulation du DOM et tests automa
 </p>
 
 ## 🐍 snake_case
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake.svg" />
-  <img alt="Snake qui mange le calendrier des contributions" src="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake-dark.svg" />
+  <img width="100%" alt="Snake qui mange le calendrier des contributions" src="https://raw.githubusercontent.com/Ekkrog/Ekkrog/output/github-snake-dark.svg" />
 </picture>
+</p>
 
 ## 🕹️ Multijoueur
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/Ekkrog)
