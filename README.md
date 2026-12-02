@@ -43,6 +43,9 @@ Application web pour les aidants d'un proche en perte d'autonomie : organisation
 
 - [x] Conception
 - [x] V1
+- [ ] V2 *(en cours)*
+  - [ ] Tests automatisés
+  - [ ] Fiche personne
 
 **Butin espéré :** `React` `Node.js` `Express` `PostgreSQL` `Tailwind CSS`
 
@@ -136,6 +139,9 @@ Web app for family caregivers of a loved one losing autonomy: organizing daily l
 
 - [x] Design
 - [x] V1
+- [ ] V2 *(in progress)*
+  - [ ] Automated tests
+  - [ ] Person profile page
 
 **Expected loot:** `React` `Node.js` `Express` `PostgreSQL` `Tailwind CSS`
 
