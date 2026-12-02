@@ -31,7 +31,7 @@
 > Save loaded. Press START to continue_
 ```
 
-<img alt="XP bar computed from my GitHub activity" src="xp-bar.svg" />
+<img width="100%" alt="XP bar computed from my GitHub activity" src="xp-bar.svg" />
 
 ## 🎒 Inventory
 
@@ -68,8 +68,6 @@ Text-to-Morse code translator, with DOM manipulation and automated tests.
 ## 📊 Character stats
 <p align="center">
   <img height="170" alt="Contribution streak" src="https://streak-stats.demolab.com?user=Ekkrog&theme=dark&hide_border=true&border_radius=6&background=0D1117&ring=2F81F7&fire=8957E5&currStreakNum=2F81F7" />
-  &nbsp;
-  <img height="170" alt="Most used languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ekkrog&layout=compact&theme=github_dark&hide_border=true&border_radius=6" />
 </p>
 
 ## 🐍 snake_case
