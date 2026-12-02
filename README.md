@@ -1,4 +1,13 @@
-<img width="100%" alt="Bannière Julien Morille" src="banner-light.svg" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/HEAD/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ekkrog/Ekkrog/HEAD/banner-light.svg" />
+  <img width="100%" alt="Bannière Julien Morille" src="banner-dark.svg" />
+</picture>
+
+<p align="center">
+  <img alt="Français (langue actuelle)" src="https://img.shields.io/badge/FR-Fran%C3%A7ais-2F81F7?style=flat-square" />
+  <a href="https://github.com/Ekkrog/Ekkrog/blob/HEAD/README.en.md"><img alt="Read in English" src="https://img.shields.io/badge/EN-English-30363D?style=flat-square" /></a>
+</p>
 
 <p align="center">
   <img alt="Player 1 has entered the game. Quête principale : alternance 12 mois (4j / 1j). Each project is a quest, each commit is XP, each skill a level-up. git commit -m +50 XP" src="https://readme-typing-svg.demolab.com?font=VT323&size=30&pause=1000&color=2F81F7&center=true&vCenter=true&width=700&lines=Player%201%20has%20entered%20the%20game;Qu%C3%AAte%20principale%20%3A%20alternance%2012%20mois%20(4j%20%2F%201j);Each%20project%20is%20a%20quest;Each%20commit%20is%20XP;Each%20skill%20a%20level-up%20%F0%9F%8E%AE;git%20commit%20-m%20%22%2B50%20XP%22" />
@@ -20,7 +29,7 @@
 > Save loaded. Press START to continue_
 ```
 
-<img alt="Niveau 1 : 70 % vers le niveau 2" src="xp-bar.svg" />
+<img alt="Barre d'XP calculée à partir de mon activité GitHub" src="xp-bar.svg" />
 
 ## 🎒 Inventaire
 
