@@ -6,7 +6,7 @@ on:
   workflow_dispatch: # lancement manuel depuis l'onglet Actions
   push:
     branches: [main, master]
-    paths-ignore: [xp-bar.svg]
+    paths-ignore: [xp-bar.svg, xp-bar-en.svg, achievements.svg, achievements-en.svg]
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Generate xp-bar.svg
+      - name: Generate XP bar and achievements
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
@@ -60,7 +60,32 @@ jobs:
           def fmt(n):
               return f"{n:,}".replace(",", " ")
 
-          def svg(s):
+          T = {
+              "fr": {"level": "Niveau", "left": "encore {n} XP avant le niveau {l}", "repos": "dépôts",
+                     "aria": "Niveau {l} : {c} XP sur {n} vers le niveau {nl}", "ach": "Succès débloqués"},
+              "en": {"level": "Level", "left": "{n} XP left to level {l}", "repos": "repos",
+                     "aria": "Level {l}: {c} of {n} XP to level {nl}", "ach": "Achievements unlocked"},
+          }
+
+          # (clé de stat, seuil, titre FR, titre EN)
+          ACHIEVEMENTS = [
+              ("commits", 1, "Hello World", "Hello World"),
+              ("commits", 100, "Centurion", "Centurion"),
+              ("commits", 500, "Commit addict", "Commit addict"),
+              ("prs", 1, "Première PR", "First PR"),
+              ("prs", 25, "PR addict", "PR addict"),
+              ("merged", 1, "Premier merge", "First merge"),
+              ("merged", 25, "Maître du merge", "Merge master"),
+              ("reviews", 1, "Œil de lynx", "Eagle eye"),
+              ("repos", 10, "Collectionneur", "Collector"),
+              ("level", 10, "Niveau 10", "Level 10"),
+          ]
+
+          def svg(s, lang="fr"):
+              t = T[lang]
+              aria = t["aria"]
+              lvl_word = t["level"]
+              left_tpl = t["left"]
               xp = sum(s[k] * POINTS[k] for k in POINTS)
               level, cur, need = level_of(xp)
               pct = cur / need
@@ -69,7 +94,7 @@ jobs:
               font = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
               mono = "Consolas, Menlo, 'Courier New', monospace"
               items = [("commits", s["commits"]), ("PR", s["prs"]), ("merges", s["merged"]),
-                       ("reviews", s["reviews"]), ("dépôts", s["repos"])]
+                       ("reviews", s["reviews"]), (t["repos"], s["repos"])]
               sx0, sx1 = bx + bw + 48, W - 24
               col = (sx1 - sx0) / len(items)
               stat_svg = "\n".join(
@@ -77,7 +102,9 @@ jobs:
                   f'  <text x="{sx0 + col * i + col / 2:.0f}" y="74" text-anchor="middle" font-family="{mono}" font-size="12" fill="#8B949E">{label}</text>'
                   for i, (label, v) in enumerate(items))
               remaining = need - cur
-              return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="112" viewBox="0 0 {W} 112" role="img" aria-label="Niveau {level} : {cur} XP sur {need} vers le niveau {level + 1}">
+              aria = aria.format(l=level, c=cur, n=need, nl=level + 1)
+              left = left_tpl.format(n=fmt(remaining), l=level + 1)
+              return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="112" viewBox="0 0 {W} 112" role="img" aria-label="{aria}">
             <defs>
               <linearGradient id="fill" x1="0" x2="1"><stop offset="0" stop-color="#2F81F7"/><stop offset="1" stop-color="#8957E5"/></linearGradient>
               <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F81F7"/><stop offset="1" stop-color="#8957E5"/></linearGradient>
@@ -88,7 +115,7 @@ jobs:
             <rect x="24" y="24" width="64" height="64" rx="16" fill="url(#badge)"/>
             <text x="56" y="47" text-anchor="middle" font-family="{mono}" font-size="12" font-weight="700" fill="#FFFFFF" fill-opacity="0.8">LV</text>
             <text x="56" y="76" text-anchor="middle" font-family="{font}" font-size="28" font-weight="700" fill="#FFFFFF">{level}</text>
-            <text x="{bx}" y="40" font-family="{font}" font-size="15" font-weight="600" fill="#E6EDF3">Niveau {level}</text>
+            <text x="{bx}" y="40" font-family="{font}" font-size="15" font-weight="600" fill="#E6EDF3">{lvl_word} {level}</text>
             <text x="{bx + bw}" y="40" text-anchor="end" font-family="{mono}" font-size="13" fill="#8B949E"><tspan fill="#E6EDF3" font-weight="700">{fmt(cur)}</tspan> / {fmt(need)} XP</text>
             <rect x="{bx}" y="52" width="{bw}" height="14" rx="7" fill="#161B22" stroke="#30363D"/>
             <g clip-path="url(#bar)">
@@ -97,17 +124,74 @@ jobs:
                 <animateTransform attributeName="transform" type="translate" from="0 0" to="{fw + 120} 0" dur="2.4s" begin="1.4s" repeatCount="indefinite"/>
               </rect>
             </g>
-            <text x="{bx}" y="90" font-family="{mono}" font-size="12" fill="#8B949E">encore {fmt(remaining)} XP avant le niveau {level + 1}</text>
+            <text x="{bx}" y="90" font-family="{mono}" font-size="12" fill="#8B949E">{left}</text>
             <line x1="{bx + bw + 24}" y1="28" x2="{bx + bw + 24}" y2="84" stroke="#30363D"/>
           {stat_svg}
           </svg>
           '''
 
+          def star(cx, cy, r):
+              import math
+              pts = []
+              for i in range(10):
+                  rad = r if i % 2 == 0 else r * 0.45
+                  a = math.pi / 2 + i * math.pi / 5
+                  pts.append(f"{cx + rad * math.cos(a):.1f},{cy - rad * math.sin(a):.1f}")
+              return " ".join(pts)
+
+          def achievements_svg(s, lang="fr"):
+              t = T[lang]
+              xp = sum(s[k] * POINTS[k] for k in POINTS)
+              stats = dict(s, level=level_of(xp)[0])
+              font = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
+              mono = "Consolas, Menlo, 'Courier New', monospace"
+              W, cols, gap, pad, th = 1000, 5, 12, 24, 76
+              tw = (W - 2 * pad - (cols - 1) * gap) / cols
+              rows = (len(ACHIEVEMENTS) + cols - 1) // cols
+              H = round(64 + rows * th + (rows - 1) * gap + pad)
+              total = len(ACHIEVEMENTS)
+              unlocked = sum(stats[k] >= n for k, n, _, _ in ACHIEVEMENTS)
+              title_txt = t["ach"]
+              labels = {"commits": "commits", "prs": "PR", "merged": "merges", "reviews": "reviews",
+                        "repos": t["repos"], "level": t["level"].lower()}
+              out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{title_txt} : {unlocked}/{total}">',
+                     '<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F81F7"/><stop offset="1" stop-color="#8957E5"/></linearGradient></defs>',
+                     f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="#0D1117" stroke="#30363D"/>',
+                     f'<text x="{pad}" y="40" font-family="{font}" font-size="16" font-weight="600" fill="#E6EDF3">{title_txt}</text>',
+                     f'<text x="{W - pad}" y="40" text-anchor="end" font-family="{mono}" font-size="13" fill="#8B949E"><tspan fill="#E6EDF3" font-weight="700">{unlocked}</tspan> / {total}</text>']
+              for i, (key, n, fr, en) in enumerate(ACHIEVEMENTS):
+                  x = pad + (i % cols) * (tw + gap)
+                  y = 60 + (i // cols) * (th + gap)
+                  ok = stats[key] >= n
+                  title = fr if lang == "fr" else en
+                  label = labels[key].rstrip("s") if n == 1 and key != "prs" else labels[key]
+                  sub = f"{fmt(n)} {label}" if ok else f"{fmt(min(stats[key], n))}/{fmt(n)} {label}"
+                  border = "#2F81F7" if ok else "#30363D"
+                  icon_bg = "url(#gold)" if ok else "#21262D"
+                  tcol = "#E6EDF3" if ok else "#6E7681"
+                  scol = "#8B949E" if ok else "#6E7681"
+                  out.append(f'<rect x="{x:.1f}" y="{y}" width="{tw:.1f}" height="{th}" rx="10" fill="#161B22" stroke="{border}"/>')
+                  out.append(f'<rect x="{x + 12:.1f}" y="{y + 16}" width="44" height="44" rx="10" fill="{icon_bg}"/>')
+                  if ok:
+                      out.append(f'<polygon points="{star(x + 34, y + 39, 14)}" fill="#FFFFFF"/>')
+                  else:
+                      lx, ly = x + 34, y + 40
+                      out.append(f'<rect x="{lx - 8:.1f}" y="{ly - 2}" width="16" height="12" rx="2" fill="#484F58"/>')
+                      out.append(f'<path d="M{lx - 5:.1f} {ly - 2}V{ly - 6}a5 5 0 0 1 10 0V{ly - 2}" fill="none" stroke="#484F58" stroke-width="2.5"/>')
+                  out.append(f'<text x="{x + 66:.1f}" y="{y + 35}" font-family="{font}" font-size="13" font-weight="600" fill="{tcol}">{title}</text>')
+                  out.append(f'<text x="{x + 66:.1f}" y="{y + 54}" font-family="{mono}" font-size="11" fill="{scol}">{sub}</text>')
+              out.append("</svg>")
+              return "\n".join(out) + "\n"
+
           if __name__ == "__main__":
-              out = os.environ.get("XP_OUT", "xp-bar.svg")
-              with open(out, "w", encoding="utf-8") as f:
-                  f.write(svg(fetch()))
-              print("ok", out)
+              data = fetch()
+              outdir = os.environ.get("XP_DIR", ".")
+              files = {"xp-bar.svg": svg(data, "fr"), "xp-bar-en.svg": svg(data, "en"),
+                       "achievements.svg": achievements_svg(data, "fr"), "achievements-en.svg": achievements_svg(data, "en")}
+              for name, content in files.items():
+                  with open(os.path.join(outdir, name), "w", encoding="utf-8") as f:
+                      f.write(content)
+                  print("ok", name)
           PY
           python3 /tmp/xp_gen.py
 
@@ -115,5 +199,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add xp-bar.svg
+          git add xp-bar.svg xp-bar-en.svg achievements.svg achievements-en.svg
           git diff --cached --quiet || (git commit -m "chore: update XP bar" && git push)
