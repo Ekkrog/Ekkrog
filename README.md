@@ -8,9 +8,13 @@
   <img alt="Player 1 has entered the game. Quête principale : alternance 12 mois (4j / 1j). Each project is a quest, each commit is XP, each skill a level-up. git commit -m +50 XP" src="https://readme-typing-svg.demolab.com?font=VT323&size=30&pause=1000&color=2F81F7&center=true&vCenter=true&width=700&lines=Player%201%20has%20entered%20the%20game;Qu%C3%AAte%20principale%20%3A%20alternance%2012%20mois%20(4j%20%2F%201j);Each%20project%20is%20a%20quest;Each%20commit%20is%20XP;Each%20skill%20a%20level-up%20%F0%9F%8E%AE;git%20commit%20-m%20%22%2B50%20XP%22" />
 </p>
 
-<details open>
-<summary><img height="18" alt="" src="https://flagcdn.com/h40/fr.png" /> <b>Français</b> · cliquer pour replier</summary>
-<br />
+<p align="center">
+  <a href="#francais"><img alt="Français" src="lang-fr.svg" /></a>
+  &nbsp;
+  <a href="#english"><img alt="English" src="lang-en.svg" /></a>
+</p>
+
+<a id="francais"></a>
 
 ## 🧙 Fiche personnage
 
@@ -103,11 +107,13 @@ Easter egg trouvé : tu as l'âme d'un QA. Recrute-moi, on fera une bonne équip
   <b>GAME OVER ?</b> Non : <a href="https://www.linkedin.com/in/julien-morille-41b076142">CONTINUE ▶ Insert coin</a>
 </p>
 
-</details>
-
-<details>
-<summary><img height="18" alt="" src="https://flagcdn.com/h40/gb.png" /> <b>English</b> · click to expand</summary>
 <br />
+
+---
+
+<a id="english"></a>
+
+<h2 align="center"><img height="22" alt="" src="https://flagcdn.com/h40/gb.png" /> English version</h2>
 
 ## 🧙 Character sheet
 
@@ -199,8 +205,6 @@ Easter egg found: you've got the soul of a QA. Hire me, we'd make a great team.
 <p align="center">
   <b>GAME OVER?</b> Nope: <a href="https://www.linkedin.com/in/julien-morille-41b076142">CONTINUE ▶ Insert coin</a>
 </p>
-
-</details>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:8957E5%2C40:1F3A8A%2C100:0D1117&height=170&section=footer&text=THANKS%20FOR%20PLAYING!&fontFamily=Consolas%2C%20Menlo%2C%20Courier%20New%2C%20monospace&fontSize=34&fontColor=ffffff&stroke=2F81F7&strokeWidth=1&fontAlignY=42&desc=CONTINUE%20%3F%20%E2%96%B6%20YES%20%20%20NO&descSize=16&descAlignY=68" />
