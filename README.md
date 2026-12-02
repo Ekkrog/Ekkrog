@@ -1,7 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="banner-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="banner-light.svg" />
-  <img width="100%" alt="Bannière Julien Morille" src="banner-dark.svg" />
+  <img width="100%" alt="Bannière Julien Morille" src="banner-light.svg" />
 </picture>
 
 <p align="center">
