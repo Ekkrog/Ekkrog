@@ -31,7 +31,7 @@
 > Save loaded. Press START to continue_
 ```
 
-<img alt="Barre d'XP calculée à partir de mon activité GitHub" src="xp-bar.svg" />
+<img width="100%" alt="Barre d'XP calculée à partir de mon activité GitHub" src="xp-bar.svg" />
 
 ## 🎒 Inventaire
 
@@ -68,8 +68,6 @@ Traducteur de texte vers le code Morse, avec manipulation du DOM et tests automa
 ## 📊 Stats du personnage
 <p align="center">
   <img height="170" alt="Série de contributions" src="https://streak-stats.demolab.com?user=Ekkrog&theme=dark&hide_border=true&border_radius=6&background=0D1117&ring=2F81F7&fire=8957E5&currStreakNum=2F81F7" />
-  &nbsp;
-  <img height="170" alt="Langages les plus utilisés" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ekkrog&layout=compact&theme=github_dark&hide_border=true&border_radius=6" />
 </p>
 
 ## 🐍 snake_case
