@@ -30,11 +30,11 @@
 
 | Slot | Équipement |
 |:--|:--|
-| 🗡️ **Arme principale** (front) | <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white" /> <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white" /> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" /> <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" /> <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white" /> |
-| 🛡️ **Armure** (back) | <img alt="Node.js" src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white" /> <img alt="Express" src="https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white" /> <img alt="Java" src="https://img.shields.io/badge/Java-007396?style=flat&logo=openjdk&logoColor=white" /> |
-| 💾 **Coffre** (bases de données) | <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" /> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white" /> |
-| 🧪 **Potions** (tests) | <img alt="Jest" src="https://img.shields.io/badge/Jest-C21325?style=flat&logo=jest&logoColor=white" /> <img alt="Vitest" src="https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white" /> |
-| 🔧 **Outils** | <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" /> <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" /> <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" /> |
+| 🗡️ **Arme principale** (front) | <img alt="HTML5" src="https://img.shields.io/badge/HTML5-2F81F7?style=flat&logo=html5&logoColor=white" /> <img alt="CSS3" src="https://img.shields.io/badge/CSS3-2F81F7?style=flat&logo=css3&logoColor=white" /> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-2F81F7?style=flat&logo=javascript&logoColor=white" /> <img alt="React" src="https://img.shields.io/badge/React-2F81F7?style=flat&logo=react&logoColor=white" /> <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-2F81F7?style=flat&logo=tailwindcss&logoColor=white" /> |
+| 🛡️ **Armure** (back) | <img alt="Node.js" src="https://img.shields.io/badge/Node.js-8957E5?style=flat&logo=nodedotjs&logoColor=white" /> <img alt="Express" src="https://img.shields.io/badge/Express-8957E5?style=flat&logo=express&logoColor=white" /> <img alt="Java" src="https://img.shields.io/badge/Java-8957E5?style=flat&logo=openjdk&logoColor=white" /> |
+| 💾 **Coffre** (bases de données) | <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-0E8A9A?style=flat&logo=postgresql&logoColor=white" /> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-0E8A9A?style=flat&logo=sqlite&logoColor=white" /> |
+| 🧪 **Potions** (tests) | <img alt="Jest" src="https://img.shields.io/badge/Jest-2DA44E?style=flat&logo=jest&logoColor=white" /> <img alt="Vitest" src="https://img.shields.io/badge/Vitest-2DA44E?style=flat&logo=vitest&logoColor=white" /> |
+| 🔧 **Outils** | <img alt="Docker" src="https://img.shields.io/badge/Docker-BF8700?style=flat&logo=docker&logoColor=white" /> <img alt="Git" src="https://img.shields.io/badge/Git-BF8700?style=flat&logo=git&logoColor=white" /> <img alt="GitHub" src="https://img.shields.io/badge/GitHub-BF8700?style=flat&logo=github&logoColor=white" /> |
 
 ## 🎯 Quête en cours
 
@@ -52,10 +52,10 @@ Application web pour les aidants d'un proche en perte d'autonomie : organisation
 ## 📜 Quêtes accomplies
 
 ### ⚔️ [Adaremise](https://github.com/Ekkrog/Adaremise) · *Quête principale*
-Application de gestion des stocks d'une ressourcerie associative (La Remise). Projet full-stack organisé en trois parties : une API back-end, un front-end React et les scripts SQL de la base de données.
+Application de gestion des stocks d'une remise. Projet full-stack organisé en trois parties : une API back-end, un front-end React et les scripts SQL de la base de données.
 **Butin :** `React` `Node.js` `SQL`
 
-### ⚔️ [Adaquiz](https://github.com/Ekkrog/Adaquizz) · *Quête secondaire*
+### ⚔️ [Adaquiz](https://github.com/Ekkrog/Adaquiz-Julien) · *Quête secondaire*
 Quiz sur l'univers Harry Potter, conçu en mobile first et responsive. Les questions sont chargées depuis un fichier JSON, avec gestion du score et des écrans (accueil, questions, résultats). Maquettes réalisées sur PenPot.
 **Butin :** `HTML` `CSS` `JavaScript`
 
@@ -126,11 +126,11 @@ Easter egg trouvé : tu as l'âme d'un QA. Recrute-moi, on fera une bonne équip
 
 | Slot | Gear |
 |:--|:--|
-| 🗡️ **Main weapon** (front) | <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white" /> <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white" /> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" /> <img alt="React" src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" /> <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white" /> |
-| 🛡️ **Armor** (back) | <img alt="Node.js" src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white" /> <img alt="Express" src="https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white" /> <img alt="Java" src="https://img.shields.io/badge/Java-007396?style=flat&logo=openjdk&logoColor=white" /> |
-| 💾 **Chest** (databases) | <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" /> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white" /> |
-| 🧪 **Potions** (testing) | <img alt="Jest" src="https://img.shields.io/badge/Jest-C21325?style=flat&logo=jest&logoColor=white" /> <img alt="Vitest" src="https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white" /> |
-| 🔧 **Tools** | <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" /> <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" /> <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" /> |
+| 🗡️ **Main weapon** (front) | <img alt="HTML5" src="https://img.shields.io/badge/HTML5-2F81F7?style=flat&logo=html5&logoColor=white" /> <img alt="CSS3" src="https://img.shields.io/badge/CSS3-2F81F7?style=flat&logo=css3&logoColor=white" /> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-2F81F7?style=flat&logo=javascript&logoColor=white" /> <img alt="React" src="https://img.shields.io/badge/React-2F81F7?style=flat&logo=react&logoColor=white" /> <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-2F81F7?style=flat&logo=tailwindcss&logoColor=white" /> |
+| 🛡️ **Armor** (back) | <img alt="Node.js" src="https://img.shields.io/badge/Node.js-8957E5?style=flat&logo=nodedotjs&logoColor=white" /> <img alt="Express" src="https://img.shields.io/badge/Express-8957E5?style=flat&logo=express&logoColor=white" /> <img alt="Java" src="https://img.shields.io/badge/Java-8957E5?style=flat&logo=openjdk&logoColor=white" /> |
+| 💾 **Chest** (databases) | <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-0E8A9A?style=flat&logo=postgresql&logoColor=white" /> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-0E8A9A?style=flat&logo=sqlite&logoColor=white" /> |
+| 🧪 **Potions** (testing) | <img alt="Jest" src="https://img.shields.io/badge/Jest-2DA44E?style=flat&logo=jest&logoColor=white" /> <img alt="Vitest" src="https://img.shields.io/badge/Vitest-2DA44E?style=flat&logo=vitest&logoColor=white" /> |
+| 🔧 **Tools** | <img alt="Docker" src="https://img.shields.io/badge/Docker-BF8700?style=flat&logo=docker&logoColor=white" /> <img alt="Git" src="https://img.shields.io/badge/Git-BF8700?style=flat&logo=git&logoColor=white" /> <img alt="GitHub" src="https://img.shields.io/badge/GitHub-BF8700?style=flat&logo=github&logoColor=white" /> |
 
 ## 🎯 Current quest
 
@@ -148,10 +148,10 @@ Web app for family caregivers of a loved one losing autonomy: organizing daily l
 ## 📜 Completed quests
 
 ### ⚔️ [Adaremise](https://github.com/Ekkrog/Adaremise) · *Main quest*
-Inventory management app for a non-profit reuse centre (La Remise). Full-stack project split into three parts: a back-end API, a React front end and the database SQL scripts.
+Inventory management app for a storage shed. Full-stack project split into three parts: a back-end API, a React front end and the database SQL scripts.
 **Loot:** `React` `Node.js` `SQL`
 
-### ⚔️ [Adaquiz](https://github.com/Ekkrog/Adaquizz) · *Side quest*
+### ⚔️ [Adaquiz](https://github.com/Ekkrog/Adaquiz-Julien) · *Side quest*
 Harry Potter quiz, built mobile first and responsive. Questions are loaded from a JSON file, with score tracking and screen management (home, questions, results). Mockups designed in PenPot.
 **Loot:** `HTML` `CSS` `JavaScript`
 
