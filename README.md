@@ -52,10 +52,10 @@ Application web pour les aidants d'un proche en perte d'autonomie : organisation
 ## 📜 Quêtes accomplies
 
 ### ⚔️ [Adaremise](https://github.com/Ekkrog/Adaremise) · *Quête principale*
-Application de gestion des stocks d'une remise. Projet full-stack organisé en trois parties : une API back-end, un front-end React et les scripts SQL de la base de données.
+Application de gestion des stocks d'une ressourcerie associative (La Remise). Projet full-stack organisé en trois parties : une API back-end, un front-end React et les scripts SQL de la base de données.
 **Butin :** `React` `Node.js` `SQL`
 
-### ⚔️ [Adaquiz](https://github.com/Ekkrog/Adaquiz-Julien) · *Quête secondaire*
+### ⚔️ [Adaquiz](https://github.com/Ekkrog/Adaquizz) · *Quête secondaire*
 Quiz sur l'univers Harry Potter, conçu en mobile first et responsive. Les questions sont chargées depuis un fichier JSON, avec gestion du score et des écrans (accueil, questions, résultats). Maquettes réalisées sur PenPot.
 **Butin :** `HTML` `CSS` `JavaScript`
 
@@ -148,10 +148,10 @@ Web app for family caregivers of a loved one losing autonomy: organizing daily l
 ## 📜 Completed quests
 
 ### ⚔️ [Adaremise](https://github.com/Ekkrog/Adaremise) · *Main quest*
-Inventory management app for a storage shed. Full-stack project split into three parts: a back-end API, a React front end and the database SQL scripts.
+Inventory management app for a non-profit reuse centre (La Remise). Full-stack project split into three parts: a back-end API, a React front end and the database SQL scripts.
 **Loot:** `React` `Node.js` `SQL`
 
-### ⚔️ [Adaquiz](https://github.com/Ekkrog/Adaquiz-Julien) · *Side quest*
+### ⚔️ [Adaquiz](https://github.com/Ekkrog/Adaquizz) · *Side quest*
 Harry Potter quiz, built mobile first and responsive. Questions are loaded from a JSON file, with score tracking and screen management (home, questions, results). Mockups designed in PenPot.
 **Loot:** `HTML` `CSS` `JavaScript`
 
