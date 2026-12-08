@@ -68,6 +68,11 @@ Traducteur de texte vers le code Morse, avec manipulation du DOM et tests automa
 **Butin :** `JavaScript` `Jest`
 
 ## 📊 Stats du personnage
+
+<img width="100%" alt="Résumé du profil et contributions par mois" src="summary.svg" />
+
+<img width="100%" alt="Langages par dépôt et par volume de code" src="languages.svg" />
+
 <p align="center">
   <img height="170" alt="Série de contributions" src="https://streak-stats.demolab.com?user=Ekkrog&theme=dark&hide_border=true&border_radius=6&background=0D1117&ring=2F81F7&fire=8957E5&currStreakNum=2F81F7" />
 </p>
@@ -164,6 +169,11 @@ Text-to-Morse code translator, with DOM manipulation and automated tests.
 **Loot:** `JavaScript` `Jest`
 
 ## 📊 Character stats
+
+<img width="100%" alt="Profile summary and contributions per month" src="summary-en.svg" />
+
+<img width="100%" alt="Languages by repo and by code size" src="languages-en.svg" />
+
 <p align="center">
   <img height="170" alt="Contribution streak" src="https://streak-stats.demolab.com?user=Ekkrog&theme=dark&hide_border=true&border_radius=6&background=0D1117&ring=2F81F7&fire=8957E5&currStreakNum=2F81F7" />
 </p>
