@@ -6,7 +6,7 @@ on:
   workflow_dispatch: # lancement manuel depuis l'onglet Actions
   push:
     branches: [main, master]
-    paths-ignore: [xp-bar.svg, xp-bar-en.svg, achievements.svg, achievements-en.svg]
+    paths-ignore: [xp-bar.svg, xp-bar-en.svg, achievements.svg, achievements-en.svg, summary.svg, summary-en.svg, languages.svg, languages-en.svg]
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Generate XP bar and achievements
+      - name: Generate XP bar, achievements and stats
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
@@ -36,19 +36,36 @@ jobs:
               if os.environ.get("XP_FAKE"):
                   return json.loads(os.environ["XP_FAKE"])
               query = """query($login:String!){ user(login:$login){
+                name login createdAt
                 contributionsCollection{ totalCommitContributions totalPullRequestContributions
-                  totalPullRequestReviewContributions totalIssueContributions restrictedContributionsCount }
+                  totalPullRequestReviewContributions totalIssueContributions restrictedContributionsCount
+                  contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } } }
                 merged: pullRequests(states: MERGED){ totalCount }
-                repositories(ownerAffiliations: OWNER, isFork: false){ totalCount } } }"""
+                repositories(ownerAffiliations: OWNER, isFork: false){ totalCount }
+                public: repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC){ totalCount
+                  nodes{ primaryLanguage{ name color } languages(first: 10){ edges{ size node{ name color } } } } } } }"""
               req = urllib.request.Request("https://api.github.com/graphql",
                   data=json.dumps({"query": query, "variables": {"login": USER}}).encode(),
                   headers={"Authorization": f"bearer {TOKEN}", "Content-Type": "application/json"})
               u = json.load(urllib.request.urlopen(req))["data"]["user"]
               c = u["contributionsCollection"]
+              days = [(d["date"], d["contributionCount"]) for w in c["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+              by_repo, by_size = {}, {}
+              for r in u["public"]["nodes"]:
+                  pl = r["primaryLanguage"]
+                  if pl:
+                      n, col = by_repo.get(pl["name"], (0, pl["color"]))
+                      by_repo[pl["name"]] = (n + 1, pl["color"] or "#8B949E")
+                  for e in r["languages"]["edges"]:
+                      n, col = by_size.get(e["node"]["name"], (0, e["node"]["color"]))
+                      by_size[e["node"]["name"]] = (n + e["size"], e["node"]["color"] or "#8B949E")
               return {"commits": c["totalCommitContributions"] + c["restrictedContributionsCount"],
                       "prs": c["totalPullRequestContributions"], "merged": u["merged"]["totalCount"],
                       "reviews": c["totalPullRequestReviewContributions"], "issues": c["totalIssueContributions"],
-                      "repos": u["repositories"]["totalCount"]}
+                      "repos": u["repositories"]["totalCount"],
+                      "name": u["name"] or u["login"], "created": u["createdAt"][:10],
+                      "total": c["contributionCalendar"]["totalContributions"], "days": days,
+                      "public_repos": u["public"]["totalCount"], "by_repo": by_repo, "by_size": by_size}
 
           def level_of(xp):
               # Chaque niveau demande un peu plus d'XP que le précédent : 300, 450, 600...
@@ -183,11 +200,126 @@ jobs:
               out.append("</svg>")
               return "\n".join(out) + "\n"
 
+          MONTHS = {"fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+                    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]}
+          S = {"fr": {"contrib": "{n} contributions sur 12 mois", "public": "{n} dépôts publics", "since": "Sur GitHub depuis {y}",
+                      "chart": "Contributions par mois", "by_repo": "Langages par dépôt", "by_size": "Langages par volume de code"},
+               "en": {"contrib": "{n} contributions in the last year", "public": "{n} public repos", "since": "On GitHub since {y}",
+                      "chart": "Contributions per month", "by_repo": "Languages by repo", "by_size": "Languages by code size"}}
+          FONT = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
+          MONO = "Consolas, Menlo, 'Courier New', monospace"
+
+          def monthly(days):
+              sums = {}
+              for d, n in days:
+                  sums[d[:7]] = sums.get(d[:7], 0) + n
+              keys = sorted(sums)[-12:]
+              return [(k, sums[k]) for k in keys]
+
+          def smooth(pts, floor=None):
+              # courbe lissée (Catmull-Rom -> Bézier)
+              d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
+              for i in range(len(pts) - 1):
+                  p0 = pts[i - 1] if i else pts[i]
+                  p1, p2 = pts[i], pts[i + 1]
+                  p3 = pts[i + 2] if i + 2 < len(pts) else p2
+                  c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+                  c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+                  if floor is not None:
+                      c1, c2 = (c1[0], min(c1[1], floor)), (c2[0], min(c2[1], floor))
+                  d += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
+              return d
+
+          def icon(kind, x, y):
+              c = "#2F81F7"
+              if kind == "contrib":
+                  return f'<path d="M{x} {y + 14}l5-6 4 4 7-9" fill="none" stroke="{c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+              if kind == "repo":
+                  return f'<rect x="{x + 2}" y="{y}" width="14" height="17" rx="2" fill="none" stroke="{c}" stroke-width="2"/><line x1="{x + 6}" y1="{y}" x2="{x + 6}" y2="{y + 17}" stroke="{c}" stroke-width="2"/>'
+              return f'<circle cx="{x + 9}" cy="{y + 8}" r="8" fill="none" stroke="{c}" stroke-width="2"/><path d="M{x + 9} {y + 3}v5l3 2" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round"/>'
+
+          def summary_svg(s, lang="fr"):
+              t = S[lang]
+              W, H = 1000, 300
+              data = monthly(s["days"])
+              cx0, cx1, cy0, cy1 = 440, 968, 70, 240
+              mx = max([n for _, n in data] + [1])
+              top = max(10, -(-mx // 10) * 10)
+              step = (cx1 - cx0) / (len(data) - 1)
+              pts = [(cx0 + i * step, cy1 - n / top * (cy1 - cy0)) for i, (_, n) in enumerate(data)]
+              line = smooth(pts, cy1)
+              area = line + f" L{cx1},{cy1} L{cx0},{cy1} Z"
+              out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{t["contrib"].format(n=s["total"])}">',
+                     '<defs><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#2F81F7"/><stop offset="1" stop-color="#8957E5"/></linearGradient>'
+                     '<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8957E5" stop-opacity="0.55"/><stop offset="1" stop-color="#2F81F7" stop-opacity="0.05"/></linearGradient>'
+                     f'<clipPath id="rv"><rect x="{cx0 - 4}" y="0" width="0" height="{H}"><animate attributeName="width" from="0" to="{cx1 - cx0 + 8}" dur="1.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/></rect></clipPath></defs>',
+                     f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="#0D1117" stroke="#30363D"/>',
+                     f'<text x="32" y="64" font-family="{FONT}" font-size="26" font-weight="700" fill="#E6EDF3">{s["name"]}</text>',
+                     f'<text x="32" y="88" font-family="{MONO}" font-size="13" fill="#8B949E">@{USER}</text>']
+              rows = [("contrib", t["contrib"].format(n=fmt(s["total"]))), ("repo", t["public"].format(n=fmt(s["public_repos"]))),
+                      ("since", t["since"].format(y=s["created"][:4]))]
+              for i, (k, txt) in enumerate(rows):
+                  y = 132 + i * 44
+                  out.append(icon(k, 32, y - 14))
+                  out.append(f'<text x="62" y="{y}" font-family="{FONT}" font-size="17" fill="#E6EDF3">{txt}</text>')
+              out.append(f'<text x="{cx1}" y="40" text-anchor="end" font-family="{FONT}" font-size="14" font-weight="600" fill="#8B949E">{t["chart"]}</text>')
+              for k in range(3):
+                  gy = cy1 - k * (cy1 - cy0) / 2
+                  out.append(f'<line x1="{cx0}" y1="{gy:.1f}" x2="{cx1}" y2="{gy:.1f}" stroke="#21262D"/>')
+                  out.append(f'<text x="{cx0 - 10}" y="{gy + 4:.1f}" text-anchor="end" font-family="{MONO}" font-size="11" fill="#6E7681">{fmt(round(top * k / 2))}</text>')
+              out.append(f'<g clip-path="url(#rv)"><path d="{area}" fill="url(#ar)"/><path d="{line}" fill="none" stroke="url(#ln)" stroke-width="3" stroke-linecap="round"/></g>')
+              for i, (k, _) in enumerate(data):
+                  if i % 2 == (len(data) - 1) % 2:
+                      m = MONTHS[lang][int(k[5:]) - 1]
+                      out.append(f'<text x="{pts[i][0]:.1f}" y="{cy1 + 24}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="#6E7681">{m}</text>')
+              out.append("</svg>")
+              return "\n".join(out) + "\n"
+
+          def donut(cx, cy, items, total):
+              r, w = 64, 22
+              circ = 2 * 3.14159265 * r
+              out, acc = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#21262D" stroke-width="{w}"/>'], 0
+              for name, val, col in items:
+                  frac = val / total
+                  seg = max(frac * circ - 2, 0.5)
+                  out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="{w}" stroke-dasharray="{seg:.1f} {circ:.1f}" stroke-dashoffset="{-acc * circ:.1f}" transform="rotate(-90 {cx} {cy})"/>')
+                  acc += frac
+              return out
+
+          def top5(d):
+              items = sorted(((k, v[0], v[1] or "#8B949E") for k, v in d.items()), key=lambda x: -x[1])
+              head, rest = items[:5], sum(v for _, v, _ in items[5:])
+              if rest:
+                  head.append(("Autres", rest, "#484F58"))
+              return head, sum(v for _, v, _ in items) or 1
+
+          def languages_svg(s, lang="fr"):
+              t = S[lang]
+              W, H = 1000, 260
+              out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{t["by_repo"]} / {t["by_size"]}">']
+              for col, (key, title) in enumerate((("by_repo", t["by_repo"]), ("by_size", t["by_size"]))):
+                  x0 = col * 506
+                  out.append(f'<rect x="{x0 + 0.5}" y="0.5" width="493" height="{H - 1}" rx="14" fill="#0D1117" stroke="#30363D"/>')
+                  out.append(f'<text x="{x0 + 28}" y="40" font-family="{FONT}" font-size="16" font-weight="600" fill="#E6EDF3">{title}</text>')
+                  items, total = top5(s[key])
+                  if lang == "en":
+                      items = [("Others" if n == "Autres" else n, v, c) for n, v, c in items]
+                  for i, (name, val, c) in enumerate(items):
+                      y = 78 + i * 28
+                      out.append(f'<rect x="{x0 + 28}" y="{y - 11}" width="12" height="12" rx="3" fill="{c}"/>')
+                      out.append(f'<text x="{x0 + 48}" y="{y}" font-family="{FONT}" font-size="14" fill="#E6EDF3">{name}</text>')
+                      out.append(f'<text x="{x0 + 250}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="13" fill="#8B949E">{val / total * 100:.1f} %</text>')
+                  out += donut(x0 + 380, 145, items, total)
+              out.append("</svg>")
+              return "\n".join(out) + "\n"
+
           if __name__ == "__main__":
               data = fetch()
               outdir = os.environ.get("XP_DIR", ".")
               files = {"xp-bar.svg": svg(data, "fr"), "xp-bar-en.svg": svg(data, "en"),
-                       "achievements.svg": achievements_svg(data, "fr"), "achievements-en.svg": achievements_svg(data, "en")}
+                       "achievements.svg": achievements_svg(data, "fr"), "achievements-en.svg": achievements_svg(data, "en"),
+                       "summary.svg": summary_svg(data, "fr"), "summary-en.svg": summary_svg(data, "en"),
+                       "languages.svg": languages_svg(data, "fr"), "languages-en.svg": languages_svg(data, "en")}
               for name, content in files.items():
                   with open(os.path.join(outdir, name), "w", encoding="utf-8") as f:
                       f.write(content)
@@ -199,5 +331,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add xp-bar.svg xp-bar-en.svg achievements.svg achievements-en.svg
+          git add xp-bar.svg xp-bar-en.svg achievements.svg achievements-en.svg summary.svg summary-en.svg languages.svg languages-en.svg
           git diff --cached --quiet || (git commit -m "chore: update XP bar" && git push)
