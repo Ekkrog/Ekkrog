@@ -94,7 +94,12 @@ jobs:
               ("merged", 1, "Premier merge", "First merge"),
               ("merged", 25, "Maître du merge", "Merge master"),
               ("reviews", 1, "Œil de lynx", "Eagle eye"),
+              ("issues", 1, "Bug hunter", "Bug hunter"),
               ("repos", 10, "Collectionneur", "Collector"),
+              ("langs", 5, "Polyglotte", "Polyglot"),
+              ("streak", 7, "Assidu", "Dedicated"),
+              ("streak", 30, "Marathonien", "Marathoner"),
+              ("level", 5, "Niveau 5", "Level 5"),
               ("level", 10, "Niveau 10", "Level 10"),
           ]
 
@@ -159,7 +164,11 @@ jobs:
           def achievements_svg(s, lang="fr"):
               t = T[lang]
               xp = sum(s[k] * POINTS[k] for k in POINTS)
-              stats = dict(s, level=level_of(xp)[0])
+              best = cur = 0
+              for _, n in s.get("days", []):
+                  cur = cur + 1 if n else 0
+                  best = max(best, cur)
+              stats = dict(s, level=level_of(xp)[0], streak=best, langs=len(s.get("by_size", {})))
               font = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
               mono = "Consolas, Menlo, 'Courier New', monospace"
               W, cols, gap, pad, th = 1000, 5, 12, 24, 76
@@ -170,7 +179,9 @@ jobs:
               unlocked = sum(stats[k] >= n for k, n, _, _ in ACHIEVEMENTS)
               title_txt = t["ach"]
               labels = {"commits": "commits", "prs": "PR", "merged": "merges", "reviews": "reviews",
-                        "repos": t["repos"], "level": t["level"].lower()}
+                        "issues": "issues", "repos": t["repos"], "level": t["level"].lower(),
+                        "langs": "langages" if lang == "fr" else "languages",
+                        "streak": "jours d'affilée" if lang == "fr" else "days in a row"}
               out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{title_txt} : {unlocked}/{total}">',
                      '<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F81F7"/><stop offset="1" stop-color="#8957E5"/></linearGradient></defs>',
                      f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="#0D1117" stroke="#30363D"/>',
@@ -181,8 +192,11 @@ jobs:
                   y = 60 + (i // cols) * (th + gap)
                   ok = stats[key] >= n
                   title = fr if lang == "fr" else en
-                  label = labels[key].rstrip("s") if n == 1 and key != "prs" else labels[key]
-                  sub = f"{fmt(n)} {label}" if ok else f"{fmt(min(stats[key], n))}/{fmt(n)} {label}"
+                  label = labels[key].rstrip("s") if n == 1 and key not in ("prs", "streak") else labels[key]
+                  if key == "level":
+                      sub = f"{t['level']} {n}" if ok else f"{t['level']} {stats[key]}/{n}"
+                  else:
+                      sub = f"{fmt(n)} {label}" if ok else f"{fmt(min(stats[key], n))}/{fmt(n)} {label}"
                   border = "#2F81F7" if ok else "#30363D"
                   icon_bg = "url(#gold)" if ok else "#21262D"
                   tcol = "#E6EDF3" if ok else "#6E7681"
