@@ -173,10 +173,11 @@ jobs:
               mono = "Consolas, Menlo, 'Courier New', monospace"
               W, cols, gap, pad, th = 1000, 5, 12, 24, 76
               tw = (W - 2 * pad - (cols - 1) * gap) / cols
-              rows = (len(ACHIEVEMENTS) + cols - 1) // cols
+              shown = [a for a in ACHIEVEMENTS if stats[a[0]] >= a[1]]  # seulement les succès débloqués
+              rows = max(1, (len(shown) + cols - 1) // cols)
               H = round(64 + rows * th + (rows - 1) * gap + pad)
               total = len(ACHIEVEMENTS)
-              unlocked = sum(stats[k] >= n for k, n, _, _ in ACHIEVEMENTS)
+              unlocked = len(shown)
               title_txt = t["ach"]
               labels = {"commits": "commits", "prs": "PR", "merged": "merges", "reviews": "reviews",
                         "issues": "issues", "repos": t["repos"], "level": t["level"].lower(),
@@ -187,7 +188,7 @@ jobs:
                      f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="#0D1117" stroke="#30363D"/>',
                      f'<text x="{pad}" y="40" font-family="{font}" font-size="16" font-weight="600" fill="#E6EDF3">{title_txt}</text>',
                      f'<text x="{W - pad}" y="40" text-anchor="end" font-family="{mono}" font-size="13" fill="#8B949E"><tspan fill="#E6EDF3" font-weight="700">{unlocked}</tspan> / {total}</text>']
-              for i, (key, n, fr, en) in enumerate(ACHIEVEMENTS):
+              for i, (key, n, fr, en) in enumerate(shown):
                   x = pad + (i % cols) * (tw + gap)
                   y = 60 + (i // cols) * (th + gap)
                   ok = stats[key] >= n
