@@ -18,19 +18,19 @@
 <text x="534" y="40" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#E6EDF3">Langages par volume de code</text>
 <rect x="534" y="67" width="12" height="12" rx="3" fill="#f1e05a"/>
 <text x="554" y="78" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">JavaScript</text>
-<text x="756" y="78" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E">51.6 %</text>
+<text x="756" y="78" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E">50.3 %</text>
 <rect x="534" y="95" width="12" height="12" rx="3" fill="#663399"/>
 <text x="554" y="106" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">CSS</text>
-<text x="756" y="106" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E">25.4 %</text>
+<text x="756" y="106" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E">24.7 %</text>
 <rect x="534" y="123" width="12" height="12" rx="3" fill="#e34c26"/>
 <text x="554" y="134" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">HTML</text>
-<text x="756" y="134" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E">18.2 %</text>
+<text x="756" y="134" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E">17.7 %</text>
 <rect x="534" y="151" width="12" height="12" rx="3" fill="#b07219"/>
 <text x="554" y="162" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">Java</text>
-<text x="756" y="162" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E">4.8 %</text>
+<text x="756" y="162" text-anchor="end" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="13" fill="#8B949E">7.4 %</text>
 <circle cx="886" cy="145" r="64" fill="none" stroke="#21262D" stroke-width="22"/>
-<circle cx="886" cy="145" r="64" fill="none" stroke="#f1e05a" stroke-width="22" stroke-dasharray="205.6 402.1" stroke-dashoffset="0.0" transform="rotate(-90 886 145)"/>
-<circle cx="886" cy="145" r="64" fill="none" stroke="#663399" stroke-width="22" stroke-dasharray="99.9 402.1" stroke-dashoffset="-207.6" transform="rotate(-90 886 145)"/>
-<circle cx="886" cy="145" r="64" fill="none" stroke="#e34c26" stroke-width="22" stroke-dasharray="71.1 402.1" stroke-dashoffset="-309.5" transform="rotate(-90 886 145)"/>
-<circle cx="886" cy="145" r="64" fill="none" stroke="#b07219" stroke-width="22" stroke-dasharray="17.5 402.1" stroke-dashoffset="-382.7" transform="rotate(-90 886 145)"/>
+<circle cx="886" cy="145" r="64" fill="none" stroke="#f1e05a" stroke-width="22" stroke-dasharray="200.1 402.1" stroke-dashoffset="0.0" transform="rotate(-90 886 145)"/>
+<circle cx="886" cy="145" r="64" fill="none" stroke="#663399" stroke-width="22" stroke-dasharray="97.3 402.1" stroke-dashoffset="-202.1" transform="rotate(-90 886 145)"/>
+<circle cx="886" cy="145" r="64" fill="none" stroke="#e34c26" stroke-width="22" stroke-dasharray="69.2 402.1" stroke-dashoffset="-301.3" transform="rotate(-90 886 145)"/>
+<circle cx="886" cy="145" r="64" fill="none" stroke="#b07219" stroke-width="22" stroke-dasharray="27.6 402.1" stroke-dashoffset="-372.5" transform="rotate(-90 886 145)"/>
 </svg>
